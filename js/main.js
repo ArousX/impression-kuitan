@@ -20,18 +20,25 @@
   const toggle = document.querySelector('.nav__toggle');
   const menu = document.querySelector('.nav__menu');
   if (toggle && menu) {
-    const close = () => {
-      toggle.classList.remove('is-open');
-      menu.classList.remove('is-open');
-      document.body.style.overflow = '';
+    const setMenuState = (open) => {
+      toggle.classList.toggle('is-open', open);
+      menu.classList.toggle('is-open', open);
+      if (nav) nav.classList.toggle('is-menu-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
     };
+    const close = () => setMenuState(false);
+    toggle.setAttribute('aria-expanded', 'false');
     toggle.addEventListener('click', () => {
-      const opening = !toggle.classList.contains('is-open');
-      toggle.classList.toggle('is-open');
-      menu.classList.toggle('is-open');
-      document.body.style.overflow = opening ? 'hidden' : '';
+      setMenuState(!toggle.classList.contains('is-open'));
     });
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.classList.contains('is-open')) close();
+    });
+    document.addEventListener('click', (event) => {
+      if (toggle.classList.contains('is-open') && !event.target.closest('.nav')) close();
+    });
   }
 
   // ---------- 3. Reveal on scroll ----------
