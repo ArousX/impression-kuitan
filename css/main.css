@@ -148,11 +148,11 @@ h1, h2, h3, h4, h5 {
 .nav__menu {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 .nav__link {
   position: relative;
-  padding: 10px 18px;
+  padding: 8px 6px;
   font-size: 14px;
   letter-spacing: 0.12em;
   color: var(--paper);
@@ -185,8 +185,8 @@ h1, h2, h3, h4, h5 {
 .nav.is-scrolled .nav__toggle { color: var(--ink); }
 .nav__toggle span {
   position: absolute;
-  left: 5px;
-  width: 22px; height: 1.5px;
+  left: 6px;
+  width: 28px; height: 1.5px;
   background: currentColor;
   transition: all 0.3s var(--ease);
 }
@@ -1171,6 +1171,8 @@ h1, h2, h3, h4, h5 {
   .reveal { opacity: 1; transform: none; transition: none; }
   .hero__img { animation: none; }
   .hero__scroll::after { animation: none; }
+  .nav__menu.is-open,
+  .nav__menu.is-open .nav__link { animation: none; }
 }
 
 /* ---------- 18b. BACK TO TOP ---------- */
@@ -1237,7 +1239,7 @@ h1, h2, h3, h4, h5 {
     padding: 12px var(--gutter);
   }
   .nav__brand {
-    gap: 4px;
+    gap: 8px;
     font-size: clamp(18px, 5vw, 22px);
   }
   .nav__menu {
@@ -1246,10 +1248,10 @@ h1, h2, h3, h4, h5 {
     right: var(--gutter);
     bottom: auto;
     left: auto;
-    width: min(280px, calc(100vw - 32px));
-    min-height: 360px;
-    max-height: calc(100dvh - 84px);
-    padding: 72px 24px 32px;
+    width: min(120px, calc(100vw - 28px));
+    min-height: 280px;
+    max-height: calc(100dvh - 72px);
+    padding: 50px 8px 20px;
     overflow-y: auto;
     background: var(--paper);
     border: 1px solid rgba(184, 138, 62, 0.42);
@@ -1259,11 +1261,11 @@ h1, h2, h3, h4, h5 {
     overflow: hidden;
     flex-direction: column;
     justify-content: center;
-    align-items: stretch;
+    align-items: center;
     gap: 8px;
     opacity: 0;
     pointer-events: none;
-    transform: translateY(-12px) scale(0.96);
+    transform: translateY(-10px) scale(0.94);
     transform-origin: top right;
     transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
     z-index: 102;
@@ -1295,13 +1297,44 @@ h1, h2, h3, h4, h5 {
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0) scale(1);
+    animation: mobileMenuPanelIn 0.42s var(--ease) both;
+  }
+  .nav__menu.is-open .nav__link {
+    animation: mobileMenuLinkIn 0.36s var(--ease) both;
+  }
+  .nav__menu.is-open li:nth-child(1) .nav__link { animation-delay: 0.05s; }
+  .nav__menu.is-open li:nth-child(2) .nav__link { animation-delay: 0.1s; }
+  .nav__menu.is-open li:nth-child(3) .nav__link { animation-delay: 0.15s; }
+  .nav__menu.is-open li:nth-child(4) .nav__link { animation-delay: 0.2s; }
+
+  @keyframes mobileMenuPanelIn {
+    from {
+      opacity: 0;
+      filter: blur(4px);
+      transform: translateY(-12px) scale(0.92) rotateX(-3deg);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0) scale(1) rotateX(0);
+    }
+  }
+  @keyframes mobileMenuLinkIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
   }
   .nav__menu .nav__link {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
     color: var(--ink) !important;
-    padding: 12px 18px;
+    padding: 8px 6px;
     text-align: center;
-    font-size: clamp(20px, 6vw, 26px);
+    font-family: "STKaiti", "KaiTi", "Kaiti SC", var(--font-cn-serif), serif;
+    font-size: clamp(17px, 4.8vw, 19px);
+    font-weight: 400;
+    letter-spacing: 0.08em;
     border-radius: 10px;
     transition: color 0.3s var(--ease), background 0.3s var(--ease);
   }
@@ -1309,6 +1342,23 @@ h1, h2, h3, h4, h5 {
   .nav__menu .nav__link:focus-visible {
     background: rgba(184, 138, 62, 0.1);
     outline: none;
+  }
+  .nav__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    color: var(--gold);
+    font-family: var(--font-en);
+    font-size: 0.9em;
+    line-height: 1;
+    transition: transform 0.3s var(--ease), color 0.3s var(--ease);
+  }
+  .nav__menu .nav__link:hover .nav__icon,
+  .nav__menu .nav__link:focus-visible .nav__icon,
+  .nav__menu .nav__link.is-active .nav__icon {
+    color: var(--vermilion);
+    transform: translateY(-1px) rotate(-8deg);
   }
   .nav__toggle {
     display: block;
@@ -1318,16 +1368,16 @@ h1, h2, h3, h4, h5 {
     z-index: 103;
   }
   .nav.is-menu-open .nav__toggle {
-    position: fixed;
-    top: 78px;
-    right: calc(var(--gutter) + 10px);
-    width: 32px;
-    height: 32px;
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 40px;
+    height: 40px;
     border: 1px solid var(--gold);
     border-radius: 8px;
     background: rgba(245, 239, 228, 0.92);
     box-shadow: 0 4px 12px rgba(20, 17, 15, 0.12);
-    z-index: 104;
+    z-index: 103;
   }
   .nav__brand small { display: none; }
 
